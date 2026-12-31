@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oscar’s Dog Card Showdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--table:#d5e6da;--ink:#16322a;--gold:#c8901a;--panel:#ffffffaa;--paper:#fbf7ec;--cardink:#2a2118;--line:#16322a33;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--table:#12332b;--ink:#f2ead3;--gold:#e8b445;--panel:#ffffff12;--line:#f2ead333}}
+:root[data-theme="dark"]{--table:#12332b;--ink:#f2ead3;--gold:#e8b445;--panel:#ffffff12;--line:#f2ead333}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--table);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;min-height:100vh}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:clamp(26px,6vw,40px);margin:0 0 4px}
+.sub{margin:0 0 18px;opacity:.8}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.count{font-weight:800}
+button{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--ink);background:var(--gold);color:#241a05;border-radius:10px;padding:9px 16px}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{min-height:3em;text-align:center;font-family:Fredoka,system-ui,sans-serif;font-weight:500;font-size:clamp(17px,4vw,22px);margin:6px 0 14px}
+.table{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,3vw,28px);justify-items:center}
+.who{font-weight:800;text-align:center;margin-bottom:6px}
+.card{width:100%;max-width:290px;background:var(--paper);color:var(--cardink);border:3px solid var(--gold);border-radius:16px;overflow:hidden;box-shadow:0 6px 0 #0003}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;background:hsl(var(--h) 55% 38%);color:#fff}
+.card .nm{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:19px}
+.card .br{font-size:12px;opacity:.9}
+.pic{font-size:clamp(54px,14vw,84px);text-align:center;padding:10px 0 4px;background:hsl(var(--h) 60% 90%)}
+.stats{padding:8px 10px 12px;display:grid;gap:6px}
+.st{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;width:100%;text-align:left;border:2px solid transparent;background:#0000000a;color:inherit;border-radius:8px;padding:5px 8px;font-size:14px;font-weight:800}
+.st i{display:block;grid-column:1/3;height:6px;border-radius:4px;background:#0002;overflow:hidden}
+.st i b{display:block;height:100%;background:hsl(var(--h) 60% 42%)}
+button.st:hover{border-color:var(--gold)}
+.st.hit{border-color:#1a7f3c;background:#1a7f3c26}
+.st.pick{border-color:var(--gold)}
+.back{aspect-ratio:2/3.1;display:grid;place-items:center;font-size:64px;background:repeating-linear-gradient(45deg,#1b4a3e 0 10px,#215a4b 10px 20px);color:var(--gold)}
+.card.win{box-shadow:0 0 0 4px #1a7f3c,0 6px 0 #0003}
+.next{text-align:center;margin-top:16px}
+details{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+summary{cursor:pointer;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:14px}
+.chip button{padding:0 8px;border-width:1px;border-radius:999px;background:transparent;color:var(--ink)}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+label{display:grid;gap:3px;font-size:13px;font-weight:800}
+input{font:inherit;padding:7px 9px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--cardink)}
+.note{font-size:13px;opacity:.8;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Oscar’s Dog Card Showdown</h1>
+<p class="sub">Pick the stat your pup is best at. Higher number wins both cards.</p>
+<div class="bar">
+  <span class="count" id="count"></span>
+  <button id="start">Deal a new game</button>
+</div>
+<div class="msg" id="msg">Press “Deal a new game” to begin.</div>
+<div class="table" id="table"></div>
+<div class="next" id="next"></div>
+
+<details>
+  <summary>My cards (<span id="n"></span>)</summary>
+  <p class="note">Add your real trading cards here. Use the numbers printed on them, 1 to 10. You need at least 4 cards.</p>
+  <div class="chips" id="chips"></div>
+  <form class="add" id="form" onsubmit="return false">
+    <label>Dog name<input id="f-name" maxlength="18" placeholder="Oscar"></label>
+    <label>Breed<input id="f-breed" maxlength="22" placeholder="Golden Retriever"></label>
+    <label>Emoji<input id="f-emoji" maxlength="4" placeholder="🐕"></label>
+    <label>Fluffiness<input id="f-fluff" type="number" min="1" max="10" value="5"></label>
+    <label>Zoomies<input id="f-zoom" type="number" min="1" max="10" value="5"></label>
+    <label>Treat hunger<input id="f-treat" type="number" min="1" max="10" value="5"></label>
+    <label>Loyalty<input id="f-loyal" type="number" min="1" max="10" value="5"></label>
+  </form>
+  <p><button id="add">Add card</button> <button class="ghost" id="reset">Restore starter deck</button></p>
+</details>
+</main>
+
+<script>
+var STATS=[["fluff","Fluffiness"],["zoom","Zoomies"],["treat","Treat hunger"],["loyal","Loyalty"]];
+var STARTER=[
+["Oscar","Golden Retriever","🐕",8,7,10,10],["Biscuit","Corgi","🐶",7,6,9,8],["Waffles","Dachshund","🌭",4,5,10,7],
+["Moose","Great Dane","🦮",5,6,7,9],["Pickles","Pug","🐽",3,3,9,8],["Juno","Border Collie","🐕‍🦺",6,10,5,9],
+["Tank","Bulldog","🐗",2,2,8,7],["Pepper","Beagle","🐾",4,8,10,6],["Mochi","Shiba Inu","🦊",7,7,4,5],
+["Duke","Husky","🐺",9,9,6,5],["Bean","Chihuahua","🐭",3,7,5,9],["Maple","Poodle","🐩",10,6,5,8]
+].map(function(a){return {name:a[0],breed:a[1],emoji:a[2],fluff:a[3],zoom:a[4],treat:a[5],loyal:a[6]}});
+var deck=STARTER.slice(), G=null;
+try{var s=localStorage.getItem("oscar-deck");if(s){var d=JSON.parse(s);if(Array.isArray(d)&&d.length>=4)deck=d}}catch(e){}
+function save(){try{localStorage.setItem("oscar-deck",JSON.stringify(deck))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function cardHTML(c,o){
+  o=o||{};
+  if(o.hidden)return '<div class="card"><div class="back" aria-label="Face-down card">🐾</div></div>';
+  var rows=STATS.map(function(s){
+    var k=s[0],cls="st"+(o.hit===k?" hit":"")+(o.pick===k?" pick":"");
+    var inner='<span>'+s[1]+'</span><span>'+c[k]+'</span><i><b style="width:'+c[k]*10+'%"></b></i>';
+    return o.live?'<button class="'+cls+'" data-k="'+k+'">'+inner+'</button>':'<div class="'+cls+'">'+inner+'</div>';
+  }).join("");
+  return '<div class="card'+(o.win?" win":"")+'" style="--h:'+hue(c.name)+'"><div class="top"><span class="nm">'+esc(c.name)+'</span><span class="br">'+esc(c.breed)+'</span></div><div class="pic" aria-hidden="true">'+esc(c.emoji)+'</div><div class="stats">'+rows+'</div></div>';
+}
+
+function render(){
+  $("n").textContent=deck.length;
+  $("chips").innerHTML=deck.map(function(c,i){return '<span class="chip">'+esc(c.emoji)+' '+esc(c.name)+'<button data-del="'+i+'" aria-label="Remove '+esc(c.name)+'">×</button></span>'}).join("");
+  if(!G){$("count").textContent="";$("table").innerHTML="";$("next").innerHTML="";return}
+  $("count").textContent="You: "+G.p.length+" cards   Computer: "+G.c.length+" cards";
+  var r=G.rev,pc=G.p[0],cc=G.c[0];
+  var live=!r&&G.turn==="p"&&!G.over;
+  $("table").innerHTML='<div><div class="who">Your card</div>'+cardHTML(pc,{live:live,hit:r&&r.stat,pick:r&&r.stat,win:r&&r.res==="p"})+'</div>'+
+    '<div><div class="who">Computer’s card</div>'+(r?cardHTML(cc,{hit:r.stat,pick:r.stat,win:r.res==="c"}):cardHTML(cc,{hidden:true}))+'</div>';
+  $("next").innerHTML=G.over?'':(r?'<button id="go">Next round</button>':'');
+}
+
+function start(){
+  if(deck.length<4){$("msg").textContent="Add at least 4 cards first.";return}
+  var sh=shuffle(deck),h=Math.floor(sh.length/2);
+  G={p:sh.slice(0,h),c:sh.slice(h,h*2),turn:"p",rev:null,over:false};
+  $("msg").textContent="Your turn. Tap a stat on your card.";
+  render();
+}
+function label(k){return STATS.filter(function(s){return s[0]===k})[0][1]}
+function play(k){
+  if(!G||G.rev||G.over)return;
+  var a=G.p[0][k],b=G.c[0][k],res=a>b?"p":(b>a?"c":"t");
+  G.rev={stat:k,res:res};
+  var who=G.turn==="p"?"You chose ":"Computer chose ";
+  var t=who+label(k)+": "+a+" vs "+b+". ";
+  t+=res==="p"?"You win this round!":(res==="c"?"Computer wins this round.":"It’s a tie. Both cards go back to the bottom.");
+  $("msg").textContent=t;render();
+}
+function next(){
+  var r=G.rev,pc=G.p.shift(),cc=G.c.shift();
+  if(r.res==="p"){G.p.push(pc,cc);G.turn="p"}
+  else if(r.res==="c"){G.c.push(cc,pc);G.turn="c"}
+  else{G.p.push(pc);G.c.push(cc)}
+  G.rev=null;
+  if(!G.p.length||!G.c.length){
+    G.over=true;
+    $("msg").textContent=G.p.length?"You win the whole deck! Great game.":"The computer took every card. Deal again for a rematch.";
+    $("count").textContent="You: "+G.p.length+" cards   Computer: "+G.c.length+" cards";
+    $("table").innerHTML="";$("next").innerHTML="";return;
+  }
+  if(G.turn==="p"){$("msg").textContent="Your turn. Tap a stat on your card.";render()}
+  else{$("msg").textContent="Computer is choosing…";render();
+    setTimeout(function(){
+      if(!G||G.rev||G.over)return;
+      var c=G.c[0],best=STATS[0][0];
+      STATS.forEach(function(s){if(c[s[0]]>c[best])best=s[0]});
+      play(best);
+    },1100);}
+}
+$("start").onclick=start;
+$("table").onclick=function(e){var b=e.target.closest("button[data-k]");if(b&&G&&G.turn==="p")play(b.dataset.k)};
+$("next").onclick=function(e){if(e.target.id==="go")next()};
+$("chips").onclick=function(e){var b=e.target.closest("button[data-del]");if(!b)return;
+  if(deck.length<=4){$("msg").textContent="Keep at least 4 cards in the deck.";return}
+  deck.splice(+b.dataset.del,1);save();render()};
+function num(id){var v=parseInt($(id).value,10);return isNaN(v)?5:Math.max(1,Math.min(10,v))}
+$("add").onclick=function(){
+  var n=$("f-name").value.trim();
+  if(!n){$("f-name").focus();return}
+  deck.push({name:n,breed:$("f-breed").value.trim()||"Mystery mix",emoji:$("f-emoji").value.trim()||"🐕",fluff:num("f-fluff"),zoom:num("f-zoom"),treat:num("f-treat"),loyal:num("f-loyal")});
+  save();$("f-name").value="";$("f-breed").value="";$("f-emoji").value="";render();
+};
+$("reset").onclick=function(){deck=STARTER.slice();save();render()};
+render();
+</script>
+</body>
+</html>
