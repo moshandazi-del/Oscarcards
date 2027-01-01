@@ -2,175 +2,253 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Oscar’s Dog Card Showdown</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oscar Cards Trading Card Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=PT+Serif&display=swap" rel="stylesheet">
 <style>
-:root{--table:#d5e6da;--ink:#16322a;--gold:#c8901a;--panel:#ffffffaa;--paper:#fbf7ec;--cardink:#2a2118;--line:#16322a33;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--table:#12332b;--ink:#f2ead3;--gold:#e8b445;--panel:#ffffff12;--line:#f2ead333}}
-:root[data-theme="dark"]{--table:#12332b;--ink:#f2ead3;--gold:#e8b445;--panel:#ffffff12;--line:#f2ead333}
-*{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--table);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;min-height:100vh}
-main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
-h1{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:clamp(26px,6vw,40px);margin:0 0 4px}
-.sub{margin:0 0 18px;opacity:.8}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.count{font-weight:800}
-button{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--ink);background:var(--gold);color:#241a05;border-radius:10px;padding:9px 16px}
-button.ghost{background:transparent;color:var(--ink)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.msg{min-height:3em;text-align:center;font-family:Fredoka,system-ui,sans-serif;font-weight:500;font-size:clamp(17px,4vw,22px);margin:6px 0 14px}
-.table{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,3vw,28px);justify-items:center}
-.who{font-weight:800;text-align:center;margin-bottom:6px}
-.card{width:100%;max-width:290px;background:var(--paper);color:var(--cardink);border:3px solid var(--gold);border-radius:16px;overflow:hidden;box-shadow:0 6px 0 #0003}
-.card .top{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;background:hsl(var(--h) 55% 38%);color:#fff}
-.card .nm{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:19px}
-.card .br{font-size:12px;opacity:.9}
-.pic{font-size:clamp(54px,14vw,84px);text-align:center;padding:10px 0 4px;background:hsl(var(--h) 60% 90%)}
-.stats{padding:8px 10px 12px;display:grid;gap:6px}
-.st{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;width:100%;text-align:left;border:2px solid transparent;background:#0000000a;color:inherit;border-radius:8px;padding:5px 8px;font-size:14px;font-weight:800}
-.st i{display:block;grid-column:1/3;height:6px;border-radius:4px;background:#0002;overflow:hidden}
-.st i b{display:block;height:100%;background:hsl(var(--h) 60% 42%)}
-button.st:hover{border-color:var(--gold)}
-.st.hit{border-color:#1a7f3c;background:#1a7f3c26}
-.st.pick{border-color:var(--gold)}
-.back{aspect-ratio:2/3.1;display:grid;place-items:center;font-size:64px;background:repeating-linear-gradient(45deg,#1b4a3e 0 10px,#215a4b 10px 20px);color:var(--gold)}
-.card.win{box-shadow:0 0 0 4px #1a7f3c,0 6px 0 #0003}
-.next{text-align:center;margin-top:16px}
-details{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-summary{cursor:pointer;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:14px}
-.chip button{padding:0 8px;border-width:1px;border-radius:999px;background:transparent;color:var(--ink)}
-form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-label{display:grid;gap:3px;font-size:13px;font-weight:800}
-input{font:inherit;padding:7px 9px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--cardink)}
-.note{font-size:13px;opacity:.8;margin:8px 0 0}
+:root{--gold:#e2bd6b;--navy:#0e1130;--wine:#4a1233}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,var(--wine),var(--navy) 60%) fixed var(--navy);color:#f5e6bd;font:17px/1.5 'PT Serif',serif;text-align:center}
+h1,h2,button,nav span{font-family:Cinzel,serif}
+h1,h2{color:var(--gold)}
+h1{font-size:clamp(1.5rem,6vw,2.8rem);margin:0;padding:24px 10px;text-shadow:0 3px #5d4112;border-bottom:4px double var(--gold)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:10px}
+button{background:linear-gradient(#f7dc93,#b88a35);color:#221504;border:0;border-radius:6px;padding:9px 14px;margin:3px;font-weight:700;cursor:pointer;}
+nav button{text-transform:capitalize}
+button.on{outline:2px solid #fff}
+main{max-width:1100px;margin:auto;padding:14px}
+.panel{max-width:420px;margin:16px auto;padding:20px;border:4px double var(--gold);border-radius:12px;background:#0a0c26}
+input,select{width:100%;padding:10px;margin:5px 0;border:1px solid var(--gold);border-radius:6px;background:#171c48;color:#fff;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px;margin:18px 0}
+figure{margin:0;position:relative}
+img{width:100%;border-radius:12px;box-shadow:0 6px 20px #0009}
+.qty{position:absolute;top:-10px;right:-8px;background:#a3123c;color:#fff;border:2px solid var(--gold);border-radius:20px;padding:1px 10px}
+.busy{cursor:wait}.busy button{pointer-events:none;opacity:.5}
+#add{max-width:900px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+button:disabled{opacity:.5;cursor:default}
+.drop{display:block;position:relative;margin:10px 0;padding:30px 12px;border:2px dashed var(--gold);border-radius:12px;cursor:pointer}
+.drop:hover,.drop:focus-within{background:#171c48}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.tools select{width:auto}
+.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px;margin:16px 0;align-items:start}
+.tile{position:relative;padding:8px;border-radius:12px;background:#252c6b}
+.tile input,.tile select{padding:6px;font-size:15px}
+.tile .x{position:absolute;top:-10px;right:-10px;width:32px;height:32px;margin:0;padding:0;border-radius:50%;background:#a3123c;color:#fff;border:2px solid var(--gold)}
+.tile select:invalid{border:2px solid #ff6b81}
+dialog{width:min(94vw,560px);max-height:90vh;padding:26px 18px;border:4px double var(--gold);border-radius:16px;background:var(--navy);color:#f5e6bd;text-align:center}
+dialog::backdrop{background:#000c}
+#close{position:absolute;top:6px;right:6px;width:38px;height:38px;padding:0;border-radius:50%;background:#a3123c;color:#fff;border:2px solid var(--gold)}
+.step{display:flex;align-items:center}.step button{font-size:24px;min-width:52px}.step input{text-align:center;font-size:24px}
+.packs{display:flex;justify-content:center;align-items:center;height:120px;padding-left:24px}
+.pack{width:58px;height:96px;margin-left:-24px;display:grid;place-content:center;font-size:24px;border:2px solid var(--gold);border-radius:8px;background:linear-gradient(160deg,#8b2358,#171c48 70%);box-shadow:-4px 4px 10px #0008;rotate:-5deg;animation:pop .3s backwards}
+.pack:nth-child(even){rotate:5deg}
+@keyframes pop{from{opacity:0;transform:translateY(-30px) scale(1.3)}}
+.odds{display:grid;grid-template-columns:auto 1fr auto;gap:5px 8px;align-items:center;margin:14px 0;font-size:14px}
+.bar{height:9px;border-radius:5px;background:#fff2}.bar i{display:block;height:100%;border-radius:5px;transition:width .3s}
+.tag{display:inline-block;padding:0 8px;border-radius:10px;color:#111;font:700 12px/1.8 Cinzel,serif}
+.reveal{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.reveal figure{animation:flip .5s backwards}
+@keyframes flip{from{opacity:0;transform:rotateY(90deg)}}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 </style>
 </head>
 <body>
-<main>
-<h1>Oscar’s Dog Card Showdown</h1>
-<p class="sub">Pick the stat your pup is best at. Higher number wins both cards.</p>
-<div class="bar">
-  <span class="count" id="count"></span>
-  <button id="start">Deal a new game</button>
-</div>
-<div class="msg" id="msg">Press “Deal a new game” to begin.</div>
-<div class="table" id="table"></div>
-<div class="next" id="next"></div>
-
-<details>
-  <summary>My cards (<span id="n"></span>)</summary>
-  <p class="note">Add your real trading cards here. Use the numbers printed on them, 1 to 10. You need at least 4 cards.</p>
-  <div class="chips" id="chips"></div>
-  <form class="add" id="form" onsubmit="return false">
-    <label>Dog name<input id="f-name" maxlength="18" placeholder="Oscar"></label>
-    <label>Breed<input id="f-breed" maxlength="22" placeholder="Golden Retriever"></label>
-    <label>Emoji<input id="f-emoji" maxlength="4" placeholder="🐕"></label>
-    <label>Fluffiness<input id="f-fluff" type="number" min="1" max="10" value="5"></label>
-    <label>Zoomies<input id="f-zoom" type="number" min="1" max="10" value="5"></label>
-    <label>Treat hunger<input id="f-treat" type="number" min="1" max="10" value="5"></label>
-    <label>Loyalty<input id="f-loyal" type="number" min="1" max="10" value="5"></label>
-  </form>
-  <p><button id="add">Add card</button> <button class="ghost" id="reset">Restore starter deck</button></p>
-</details>
-</main>
-
+<h1>Oscar Cards Trading Card Co.</h1>
+<nav></nav>
+<main>Loading…</main>
+<dialog id="dlg"><button id="close" type="button" aria-label="Close">✕</button><form id="pop"></form></dialog>
 <script>
-var STATS=[["fluff","Fluffiness"],["zoom","Zoomies"],["treat","Treat hunger"],["loyal","Loyalty"]];
-var STARTER=[
-["Oscar","Golden Retriever","🐕",8,7,10,10],["Biscuit","Corgi","🐶",7,6,9,8],["Waffles","Dachshund","🌭",4,5,10,7],
-["Moose","Great Dane","🦮",5,6,7,9],["Pickles","Pug","🐽",3,3,9,8],["Juno","Border Collie","🐕‍🦺",6,10,5,9],
-["Tank","Bulldog","🐗",2,2,8,7],["Pepper","Beagle","🐾",4,8,10,6],["Mochi","Shiba Inu","🦊",7,7,4,5],
-["Duke","Husky","🐺",9,9,6,5],["Bean","Chihuahua","🐭",3,7,5,9],["Maple","Poodle","🐩",10,6,5,8]
-].map(function(a){return {name:a[0],breed:a[1],emoji:a[2],fluff:a[3],zoom:a[4],treat:a[5],loyal:a[6]}});
-var deck=STARTER.slice(), G=null;
-try{var s=localStorage.getItem("oscar-deck");if(s){var d=JSON.parse(s);if(Array.isArray(d)&&d.length>=4)deck=d}}catch(e){}
-function save(){try{localStorage.setItem("oscar-deck",JSON.stringify(deck))}catch(e){}}
-function $(i){return document.getElementById(i)}
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+const API='https://script.google.com/macros/s/AKfycbw6_MYPjAWEgY5p2zU-MXk4Lt2xXvsISd2mbjkOnJv8t8frTB8J1XGFiC3RQZ3Hva-h/exec';
+let S=null,tab='cards',token=localStorage.getItem('t')||'';
+const $=s=>document.querySelector(s);
+const money=c=>'$'+(c/100).toFixed(2);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const find=id=>S.cards.find(c=>c.id===id)||{};
+const btn=(act,label,id='')=>`<button data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+const card=(c,extra='',qty=0)=>`<figure>${qty>1?`<b class="qty">×${qty}</b>`:''}<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy">${extra}</figure>`;
+const grid=(items,empty)=>items.length?`<div class="grid">${items.join('')}</div>`:`<p>${empty}</p>`;
 
-function cardHTML(c,o){
-  o=o||{};
-  if(o.hidden)return '<div class="card"><div class="back" aria-label="Face-down card">🐾</div></div>';
-  var rows=STATS.map(function(s){
-    var k=s[0],cls="st"+(o.hit===k?" hit":"")+(o.pick===k?" pick":"");
-    var inner='<span>'+s[1]+'</span><span>'+c[k]+'</span><i><b style="width:'+c[k]*10+'%"></b></i>';
-    return o.live?'<button class="'+cls+'" data-k="'+k+'">'+inner+'</button>':'<div class="'+cls+'">'+inner+'</div>';
-  }).join("");
-  return '<div class="card'+(o.win?" win":"")+'" style="--h:'+hue(c.name)+'"><div class="top"><span class="nm">'+esc(c.name)+'</span><span class="br">'+esc(c.breed)+'</span></div><div class="pic" aria-hidden="true">'+esc(c.emoji)+'</div><div class="stats">'+rows+'</div></div>';
+let onOk,live;
+function popup(html,ok){onOk=ok;live=null;$('#pop').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();}
+const notify=msg=>popup(`<h2>Notice</h2><p>${esc(msg)}</p><button>OK</button>`);
+const sure=(msg,label,ok)=>popup(`<h2>Are you sure?</h2><p>${msg}</p><button>${label}</button>`,ok);
+$('#close').onclick=()=>$('#dlg').close();
+
+async function api(action,data={},quiet){
+  document.body.classList.add('busy');
+  try{
+    const r=await(await fetch(API,{method:'POST',body:JSON.stringify({token,...data,action})})).json();
+    if(r.error){if(r.error==='Please sign in')out();notify(r.error);return;}
+    S=r;token=r.me||r.admin?r.token:'';localStorage.setItem('t',token);if(!quiet)render();return true;
+  }catch(e){notify('Could not reach the card shop. Try again.');}
+  finally{document.body.classList.remove('busy');}
+}
+function out(){const had=token;token='';S=null;tab='cards';localStorage.removeItem('t');render();if(had)api('state');}
+
+const V={
+  cards:()=>`<h2>The cards</h2><p>Chance for each card in a pack: ${Object.entries(S.odds||{}).map(([r,n])=>`${r} ${n}/4096`).join(', ')}</p>`+(gallery()||'<p>No cards yet.</p>'),
+  signin:()=>`<form id="auth" class="panel"><h2>Sign in</h2><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><input name="name" placeholder="Collector name (new accounts)" maxlength="30"><button value="login">Sign in</button><button value="register">Create account</button></form>`,
+  store:()=>`<h2>Season ${S.season} packs</h2><p>10 cards per pack · $0.10 each</p>${btn('pack',S.me?'Buy packs':'Sign in to buy packs')}`,
+  binder:()=>'<h2>Your binder</h2>'+grid(S.me.owned.map(o=>card(find(o.card),btn('sell','Sell',o.card)+btn('auction','Auction',o.card),o.qty)),'Your binder is empty. Buy a pack in the store.'),
+  market:()=>`<div class="filters"><input type="search" data-f="q" aria-label="Search" placeholder="Search card or seller" value="${esc(F.q)}">${select('type',[['','Market and auctions'],['sale','Market only'],['auction','Auction house only']])}${select('rarity',[['','All rarities'],...RARITIES.map(r=>[r,r])])}${select('season',[['','All seasons'],...[...new Set(S.cards.map(c=>c.season))].map(n=>[n,'Season '+n])])}${select('sort',[['','Newest'],['low','Price: low to high'],['high','Price: high to low'],['rare','Rarest first'],['end','Ending soonest']])}</div><div id="results">${results()}</div>`,
+  account:()=>`<div class="panel"><h2>${esc(S.me.name)}</h2><p>${esc(S.me.email)}<br>Oscar money: <b>${money(S.me.cents)}</b><br>You owe: <b>$${S.me.debt}.00</b> (pay in person)</p>${btn('money','Add Oscar money')}</div>`
+};
+
+const RARITIES=['Common','Uncommon','Rare','Epic','Legendary','Ultra Legendary','Mythical'];
+const read=file=>new Promise(done=>{const r=new FileReader();r.onload=()=>done(r.result.split(',')[1]);r.readAsDataURL(file);});
+const options=chosen=>RARITIES.map(r=>`<option${r===chosen?' selected':''}>${r}</option>`).join('');
+function count(){
+  if(!$('#go'))return;
+  const n=document.querySelectorAll('.tile').length;
+  $('#go').textContent=n?`Upload ${n} card${n>1?'s':''}`:'Upload cards';
+  $('#go').disabled=!n;
+  $('#tools').hidden=!n;
+}
+function addFiles(files){
+  for(const f of files){
+    if(!f.type.startsWith('image/'))continue;
+    const base=f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ');
+    const end=r=>new RegExp('[\\s-]*\\(?\\b'+r+'\\)?$','i');
+    const rarity=[...RARITIES].sort((a,b)=>b.length-a.length).find(r=>end(r).test(base));
+    const tile=document.createElement('div');
+    tile.className='tile';tile.file=f;
+    tile.innerHTML=`<button type="button" class="x" data-act="remove" aria-label="Remove this card">✕</button><img src="${URL.createObjectURL(f)}" alt="${esc(f.name)}"><input value="${esc(rarity?base.replace(end(rarity),''):base)}" aria-label="Card name" placeholder="Card name" required><select aria-label="Rarity" required><option value="">Pick rarity</option>${options(rarity)}</select>`;
+    $('#rows').append(tile);
+  }
+  count();
+}
+document.onchange=e=>{
+  const t=e.target;
+  if(t.id==='files'){addFiles(t.files);t.value='';}
+  if(t.id==='all'&&t.value){document.querySelectorAll('.tile select').forEach(s=>s.value=t.value);t.value='';}
+};
+const hasFiles=e=>e.dataTransfer.types.includes('Files');
+document.ondragover=e=>{if(hasFiles(e))e.preventDefault();};
+document.ondrop=e=>{if(!hasFiles(e))return;e.preventDefault();if($('#box')&&!$('#box').disabled)addFiles(e.dataTransfer.files);};
+
+const COLORS={Common:'#d0d0d0',Uncommon:'#6fd36f',Rare:'#4aa8ff',Epic:'#ff5c5c',Legendary:'#ffb02e','Ultra Legendary':'#37e0e0',Mythical:'#ff4df0'};
+const tag=r=>`<span class="tag" style="background:${COLORS[r]}">${r}</span>`;
+const F={q:'',type:'',rarity:'',season:'',sort:''};
+const select=(key,items)=>`<select data-f="${key}" aria-label="${key}">${items.map(([v,l])=>`<option value="${v}"${String(v)===F[key]?' selected':''}>${l}</option>`).join('')}</select>`;
+function listing(m){
+  const auction=m.type==='auction',c=find(m.card),verb=auction?'bid':'buy';
+  return card(c,`<p>${tag(c.rarity)}<br><b>${money(m.price)}</b> ${auction?(m.bids?'current bid':'starting bid')+(m.qty>1?` for all ${m.qty}`:''):'each'}<br>Seller: ${esc(m.seller)}${m.ends?'<br>Ends '+new Date(m.ends).toLocaleString():''}${m.winning?'<br><b>You are winning</b>':''}</p>${m.mine?(m.bids?'Your auction':btn('cancel','Take down',m.id)):btn(verb,S.me?(auction?'Bid':'Buy'):'Sign in to '+verb,m.id)}`,m.qty);
+}
+function results(){
+  const q=F.q.toLowerCase(),rank=m=>RARITIES.indexOf(find(m.card).rarity);
+  const list=S.market.filter(m=>{const c=find(m.card);return `${c.name} ${m.seller}`.toLowerCase().includes(q)&&(!F.rarity||c.rarity===F.rarity)&&(!F.season||c.season==F.season);}).reverse();
+  const by={low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,rare:(a,b)=>rank(b)-rank(a),end:(a,b)=>(a.ends||Infinity)-(b.ends||Infinity)}[F.sort];
+  if(by)list.sort(by);
+  return ['sale','auction'].filter(t=>!F.type||t===F.type).map(type=>`<h2>${type==='sale'?'Market':'Auction house'}</h2>`+grid(list.filter(m=>m.type===type).map(listing),'Nothing to show.')).join('');
+}
+const stepper=(name,max)=>`<div class="step"><button type="button" data-step="-1" aria-label="Fewer">−</button><input name="${name}" type="number" min="1" max="${max}" value="1" aria-label="${name}" required><button type="button" data-step="1" aria-label="More">+</button></div>`;
+const picks=(list,pre='')=>list.map(n=>`<button type="button" data-set="${n}">${pre}${n}</button>`).join('');
+const addMoney=()=>popup(`<h2>Add Oscar money</h2><p>Whole dollars. You pay in person.</p>${stepper('dollars',100)}${picks([1,5,10,20],'$')}<p><button>Add to my account</button></p>`,d=>api('buyMoney',d));
+function buyPacks(){
+  const max=Math.min(100,Math.floor(S.me.cents/10));
+  if(!max)return popup('<h2>Buy packs</h2><p>A pack costs $0.10 of Oscar money.</p><button>Add Oscar money</button>',addMoney);
+  popup(`<h2>Season ${S.season} packs</h2><div id="stack" class="packs"></div>${stepper('packs',max)}<input id="range" type="range" min="1" max="${max}" value="1" aria-label="Number of packs">${picks([1,5,10,25].filter(n=>n<max))}<button type="button" data-set="${max}">Max (${max})</button><p id="sum"></p><div id="odds" class="odds"></div><button id="open">Open</button>`,d=>api('buyPack',d).then(ok=>ok&&reveal()));
+  live=showPacks;showPacks(1);
+}
+function showPacks(v){
+  const n=Math.min(+$('#range').max,Math.max(1,Math.floor(v)||1)),box=$('#pop .step input'),stack=$('#stack');
+  if(document.activeElement!==box)box.value=n;
+  $('#range').value=n;
+  while(stack.children.length<Math.min(n,10))stack.insertAdjacentHTML('beforeend','<div class="pack">🐾</div>');
+  while(stack.children.length>Math.min(n,10))stack.lastChild.remove();
+  $('#sum').innerHTML=`<b>${n} pack${n>1?'s':''}</b> · ${n*10} cards · ${money(n*10)}<br>Oscar money left: ${money(S.me.cents-n*10)}`;
+  $('#open').textContent=`Open ${n} pack${n>1?'s':''}`;
+  const have=RARITIES.filter(r=>S.cards.some(c=>c.season==S.season&&c.rarity===r)),total=have.reduce((s,r)=>s+S.odds[r],0);
+  $('#odds').innerHTML='<b>Rarity</b><b>Chance of at least one</b><span></span>'+RARITIES.map(r=>{
+    const p=have.includes(r)?100*(1-(1-S.odds[r]/total)**(n*10)):0;
+    return `${tag(r)}<span class="bar"><i style="width:${p}%;background:${COLORS[r]}"></i></span><span>${p>99.9&&p<100?'>99.9':p.toFixed(1)}%</span>`;
+  }).join('');
+}
+function reveal(){
+  const got={};S.pulled.forEach(id=>got[id]=(got[id]||0)+1);
+  const list=Object.keys(got).map(find).sort((a,b)=>RARITIES.indexOf(b.rarity)-RARITIES.indexOf(a.rarity));
+  popup(`<h2>Your ${S.pulled.length} new cards</h2><div class="grid reveal">${list.map((c,i)=>card(c,`<p>${tag(c.rarity)}</p>`,got[c.id]).replace('<figure>',`<figure style="animation-delay:${Math.min(i*.15,2.5)}s">`)).join('')}</div><button>Add to binder</button>`);
+}
+function listCard(id,type){
+  const have=S.me.owned.find(o=>o.card===id).qty,auction=type==='auction';
+  popup(`<h2>${auction?'Auction':'Sell'} ${esc(find(id).name)}</h2><p>How many? You have ${have}.</p>${stepper('qty',have)}<label>${auction?'Starting bid for all of them':'Price for each card'} ($)<input name="price" type="number" min="0.01" max="1000" step="0.01" required></label>${auction?'<label>Hours to run<input name="hours" type="number" min="1" max="168" value="24" required></label>':''}<button>List</button>`,d=>api('list',{...d,card:id,type,price:d.price*100}));
+}
+function buyListing(id){
+  const m=S.market.find(x=>x.id===id);
+  popup(`<h2>Buy ${esc(find(m.card).name)}</h2><p>${money(m.price)} each · ${m.qty} for sale</p>${stepper('qty',m.qty)}<p id="total">Total ${money(m.price)}</p><button>Buy</button>`,d=>api('buy',{id,qty:d.qty}));
+  live=n=>$('#total').textContent='Total '+money(m.price*n);
+}
+function bidOn(id){
+  const m=S.market.find(x=>x.id===id),min=((m.price+(m.bids?1:0))/100).toFixed(2);
+  popup(`<h2>Bid on ${esc(find(m.card).name)}</h2><p>${m.qty>1?`Lot of ${m.qty}. `:''}${m.bids?'Current':'Starting'} bid ${money(m.price)}</p><label>Your bid ($)<input name="amount" type="number" min="${min}" step="0.01" value="${min}" required></label><button>Place bid</button>`,d=>api('bid',{id,amount:d.amount*100}));
+}
+
+function adminView(){
+  return `<div class="panel"><h2>Current: Season ${S.season}</h2>${btn('season',`End Season ${S.season} and start ${S.season+1}`)}</div>
+  <form id="add" class="panel"><h2>Add cards</h2><fieldset id="box">
+  <select name="season" aria-label="Season"><option value="${S.season}">Season ${S.season} (in packs now)</option><option value="${S.season+1}" ${S.cards.some(c=>c.season==S.season)?'selected':''}>New season ${S.season+1} (hidden until you start it)</option></select>
+  <label class="drop">Drop card images here, or click to choose<input id="files" type="file" accept="image/*" multiple></label>
+  <div id="tools" class="tools" hidden><label>Set all rarities <select id="all"><option value="">Choose…</option>${options()}</select></label><button type="button" data-act="clear">Remove all</button></div>
+  <div id="rows" class="queue"></div><button id="go" disabled>Upload cards</button></fieldset></form>`+
+  gallery();
+}
+function gallery(){
+  return [...new Set(S.cards.map(c=>Number(c.season)))].sort((a,b)=>b-a).map(n=>`<h2>Season ${n}</h2>`+grid(S.cards.filter(c=>c.season==n).map(c=>card(c,`<p>${esc(c.name)}<br>${esc(c.rarity)}</p>`)),'')).join('');
 }
 
 function render(){
-  $("n").textContent=deck.length;
-  $("chips").innerHTML=deck.map(function(c,i){return '<span class="chip">'+esc(c.emoji)+' '+esc(c.name)+'<button data-del="'+i+'" aria-label="Remove '+esc(c.name)+'">×</button></span>'}).join("");
-  if(!G){$("count").textContent="";$("table").innerHTML="";$("next").innerHTML="";return}
-  $("count").textContent="You: "+G.p.length+" cards   Computer: "+G.c.length+" cards";
-  var r=G.rev,pc=G.p[0],cc=G.c[0];
-  var live=!r&&G.turn==="p"&&!G.over;
-  $("table").innerHTML='<div><div class="who">Your card</div>'+cardHTML(pc,{live:live,hit:r&&r.stat,pick:r&&r.stat,win:r&&r.res==="p"})+'</div>'+
-    '<div><div class="who">Computer’s card</div>'+(r?cardHTML(cc,{hit:r.stat,pick:r.stat,win:r.res==="c"}):cardHTML(cc,{hidden:true}))+'</div>';
-  $("next").innerHTML=G.over?'':(r?'<button id="go">Next round</button>':'');
+  const nav=$('nav'),main=$('main');
+  if(!S){nav.innerHTML='';main.innerHTML=V.signin();return;}
+  if(S.admin){nav.innerHTML=btn('out','Sign out');main.innerHTML=adminView();return;}
+  const tabs=S.me?['cards','store','binder','market','account']:['cards','store','market','signin'];
+  if(!tabs.includes(tab))tab=S.me?'store':'cards';
+  nav.innerHTML=tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${t==='signin'?'Sign in':t}</button>`).join('')+(S.me?`<span>Oscar money: ${money(S.me.cents)}</span>`+btn('out','Sign out'):'');
+  if(tab==='market'&&$('#results'))$('#results').innerHTML=results();else main.innerHTML=V[tab]();
 }
 
-function start(){
-  if(deck.length<4){$("msg").textContent="Add at least 4 cards first.";return}
-  var sh=shuffle(deck),h=Math.floor(sh.length/2);
-  G={p:sh.slice(0,h),c:sh.slice(h,h*2),turn:"p",rev:null,over:false};
-  $("msg").textContent="Your turn. Tap a stat on your card.";
-  render();
-}
-function label(k){return STATS.filter(function(s){return s[0]===k})[0][1]}
-function play(k){
-  if(!G||G.rev||G.over)return;
-  var a=G.p[0][k],b=G.c[0][k],res=a>b?"p":(b>a?"c":"t");
-  G.rev={stat:k,res:res};
-  var who=G.turn==="p"?"You chose ":"Computer chose ";
-  var t=who+label(k)+": "+a+" vs "+b+". ";
-  t+=res==="p"?"You win this round!":(res==="c"?"Computer wins this round.":"It’s a tie. Both cards go back to the bottom.");
-  $("msg").textContent=t;render();
-}
-function next(){
-  var r=G.rev,pc=G.p.shift(),cc=G.c.shift();
-  if(r.res==="p"){G.p.push(pc,cc);G.turn="p"}
-  else if(r.res==="c"){G.c.push(cc,pc);G.turn="c"}
-  else{G.p.push(pc);G.c.push(cc)}
-  G.rev=null;
-  if(!G.p.length||!G.c.length){
-    G.over=true;
-    $("msg").textContent=G.p.length?"You win the whole deck! Great game.":"The computer took every card. Deal again for a rematch.";
-    $("count").textContent="You: "+G.p.length+" cards   Computer: "+G.c.length+" cards";
-    $("table").innerHTML="";$("next").innerHTML="";return;
-  }
-  if(G.turn==="p"){$("msg").textContent="Your turn. Tap a stat on your card.";render()}
-  else{$("msg").textContent="Computer is choosing…";render();
-    setTimeout(function(){
-      if(!G||G.rev||G.over)return;
-      var c=G.c[0],best=STATS[0][0];
-      STATS.forEach(function(s){if(c[s[0]]>c[best])best=s[0]});
-      play(best);
-    },1100);}
-}
-$("start").onclick=start;
-$("table").onclick=function(e){var b=e.target.closest("button[data-k]");if(b&&G&&G.turn==="p")play(b.dataset.k)};
-$("next").onclick=function(e){if(e.target.id==="go")next()};
-$("chips").onclick=function(e){var b=e.target.closest("button[data-del]");if(!b)return;
-  if(deck.length<=4){$("msg").textContent="Keep at least 4 cards in the deck.";return}
-  deck.splice(+b.dataset.del,1);save();render()};
-function num(id){var v=parseInt($(id).value,10);return isNaN(v)?5:Math.max(1,Math.min(10,v))}
-$("add").onclick=function(){
-  var n=$("f-name").value.trim();
-  if(!n){$("f-name").focus();return}
-  deck.push({name:n,breed:$("f-breed").value.trim()||"Mystery mix",emoji:$("f-emoji").value.trim()||"🐕",fluff:num("f-fluff"),zoom:num("f-zoom"),treat:num("f-treat"),loyal:num("f-loyal")});
-  save();$("f-name").value="";$("f-breed").value="";$("f-emoji").value="";render();
+document.oninput=e=>{
+  const t=e.target,k=t.dataset.f;
+  if(k){F[k]=t.value;$('#results').innerHTML=results();}
+  if(t.matches('#pop .step input,#range'))live?.(+t.value);
 };
-$("reset").onclick=function(){deck=STARTER.slice();save();render()};
-render();
+document.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const{act,id,tab:t,step,set}=b.dataset;
+  if(step||set){const i=$('#pop .step input');i.value=Math.min(+i.max,Math.max(1,set?+set:+i.value+ +step));i.dispatchEvent(new Event('input',{bubbles:true}));}
+  if(t){tab=t;render();if(t!=='signin')api('state');return;}
+  if(['pack','buy','bid'].includes(act)&&!S.me){tab='signin';render();return;}
+  if(act==='out')out();
+  if(act==='remove'){b.closest('.tile').remove();count();}
+  if(act==='clear')sure('Remove all cards from this upload?','Remove all',()=>{$('#rows').innerHTML='';count();});
+  if(act==='pack')buyPacks();
+  if(act==='money')addMoney();
+  if(act==='sell'||act==='auction')listCard(id,act==='sell'?'sale':'auction');
+  if(act==='buy')buyListing(id);
+  if(act==='bid')bidOn(id);
+  if(act==='cancel')api('cancel',{id});
+  if(act==='season')sure(`End Season ${S.season}? Its packs can no longer be bought.`,'End season',()=>api('newSeason'));
+};
+document.onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target,d=Object.fromEntries(new FormData(f));
+  if(f.id==='pop'){$('#dlg').close();onOk?.(d);return;}
+  if(f.id==='auth')api(e.submitter.value,d);
+  if(f.id==='add'){
+    const tiles=[...f.querySelectorAll('.tile')],box=f.querySelector('#box'),go=f.querySelector('#go');
+    if(!tiles.length)return;
+    box.disabled=true;
+    for(const[i,tile]of tiles.entries()){
+      go.textContent=`Uploading ${i+1} of ${tiles.length}…`;
+      const[name,rarity]=[...tile.querySelectorAll('input,select')].map(x=>x.value);
+      if(!await api('addCard',{name,rarity,season:d.season,mime:tile.file.type,data:await read(tile.file)},true)){box.disabled=false;count();return;}
+      tile.remove();
+    }
+    render();notify(`Added ${tiles.length} card${tiles.length>1?'s':''} to Season ${d.season}.`);
+  }
+};
+api('state').then(()=>{if(!S)render();});
 </script>
 </body>
 </html>
